@@ -53,7 +53,7 @@ form input {
   width: 100%;
   margin-bottom: 16px;
 }
-form button {
+form #login {
   background-color: #0056b3;
   color: white;
   border-radius: 8px;
