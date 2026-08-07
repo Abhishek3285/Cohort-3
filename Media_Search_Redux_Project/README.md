@@ -1,5 +1,9 @@
 # 🔍 Media Search
 
+## 🚀 Live Demo
+
+👉 https://media-search-app-alpha.vercel.app
+
 A modern media search application built with **React**, **Redux Toolkit**, **Vite**, and **Tailwind CSS**. Search high-quality **Photos**, **Videos**, and **GIFs** from multiple APIs in one place with a clean and responsive user interface.
 
 ---
