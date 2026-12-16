@@ -1,5 +1,10 @@
 # 🔍 Media Search
-
+![React](https://img.shields.io/badge/React-19-blue?logo=react)
+![Redux Toolkit](https://img.shields.io/badge/Redux-Toolkit-764ABC?logo=redux)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite)
+![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-4-06B6D4?logo=tailwindcss)
+![Axios](https://img.shields.io/badge/Axios-API-5A29E4?logo=axios)
+![License](https://img.shields.io/badge/License-MIT-green)
 ## 🚀 Live Demo
 
 👉 https://media-search-app-alpha.vercel.app
