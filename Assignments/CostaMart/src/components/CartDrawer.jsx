@@ -18,7 +18,7 @@ const CartDrawer = () => {
       )}
 
       <aside
-        className={`fixed top-0 right-0 z-50 flex h-screen w-full max-w-md flex-col bg-[#111111] text-white transition-transform duration-300 ${isCartOpen ? "translate-x-0" : "translate-x-full"}`}
+        className={`fixed top-0 right-0 z-50 flex h-dvh w-full max-w-md flex-col bg-[#111111] text-white transition-transform duration-300 ${isCartOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         <div className="flex items-center justify-between border-b border-white/20 p-6">
           <h2 className="flex items-center gap-3 font-syne text-xl font-bold">

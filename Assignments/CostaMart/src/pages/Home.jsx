@@ -15,7 +15,7 @@ import { MyStore } from "../context/MyContext";
 const box = "rounded-3xl border border-white/20 bg-[#111111]";
 
 const ProductList = ({ title, icon: Icon, items }) => (
-  <div className={`${box} p-7`}>
+  <div className={`${box} min-w-0 p-4 md:p-7`}>
     <div className="mb-6 flex items-center justify-between">
       <h2 className="flex items-center gap-2 font-syne text-xl font-bold">
         <Icon size={20} className="text-red-500" /> {title}
@@ -27,12 +27,12 @@ const ProductList = ({ title, icon: Icon, items }) => (
     {items.map((p) => (
       <div
         key={p.id}
-        className="mb-3 flex items-center gap-4 rounded-2xl border border-white/10 p-4"
+        className="mb-3 flex items-center gap-3 md:gap-4 rounded-2xl border border-white/10 p-3 md:p-4"
       >
         <img
           src={p.image}
           alt={p.title}
-          className="h-12 w-12 rounded bg-white object-contain p-1"
+          className="h-12 w-12 shrink-0 rounded bg-white object-contain p-1"
         />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm">{p.title}</p>
@@ -102,13 +102,13 @@ const Home = () => {
   ];
 
   return (
-    <div className="mx-auto w-full py-10 text-white">
-      <section className="flex items-center justify-between rounded-3xl border border-white/20 bg-[#111111] bg-[linear-gradient(#ffffff08_1px,transparent_1px),linear-gradient(90deg,#ffffff08_1px,transparent_1px)] bg-size-[50px_50px] p-14">
+    <div className="mx-auto w-full py-4 md:py-10 text-white">
+      <section className="flex flex-col md:flex-row md:items-center justify-between gap-8 rounded-3xl border border-white/20 bg-[#111111] bg-[linear-gradient(#ffffff08_1px,transparent_1px),linear-gradient(90deg,#ffffff08_1px,transparent_1px)] bg-size-[50px_50px] p-6 md:p-10 lg:p-14">
         <div>
           <p className="uppercase tracking-widest text-red-500">
             {greeting} 👋
           </p>
-          <h1 className="mt-3 font-syne text-5xl font-bold">
+          <h1 className="mt-3 font-syne text-3xl md:text-5xl font-bold wrap-break-word">
             Welcome back,
             <br />
             <span className="text-red-500">{user?.name}!</span>
@@ -116,23 +116,23 @@ const Home = () => {
           <p className="mt-5 max-w-lg text-gray-500">
             Discover today's picks across electronics, fashion and more.
           </p>
-          <div className="mt-8 flex gap-4">
+          <div className="mt-8 flex flex-col sm:flex-row gap-4">
             <Link
               to="/shop"
-              className="flex items-center gap-2 rounded-2xl bg-red-500 px-7 py-4 font-semibold"
+              className="flex items-center justify-center gap-2 rounded-2xl bg-red-500 px-7 py-4 font-semibold"
             >
               Shop Now <ArrowRight size={18} />
             </Link>
             <Link
               to="/shop"
-              className="rounded-2xl border border-white/10 px-7 py-4 text-gray-300"
+              className="rounded-2xl border border-white/10 px-7 py-4 text-center text-gray-300"
             >
               View All Products
             </Link>
           </div>
         </div>
-        <div className="flex w-48 flex-col gap-4 text-center">
-          <div className="rounded-2xl border border-red-500/30 bg-red-500/10 py-7">
+        <div className="grid grid-cols-2 md:flex md:w-48 md:shrink-0 md:flex-col gap-4 text-center">
+          <div className="rounded-2xl border border-red-500/30 bg-red-500/10 py-5 md:py-7">
             <h2 className="font-syne text-3xl font-bold text-red-500">
               {products.length}+
             </h2>
@@ -145,12 +145,17 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="mt-12 grid grid-cols-4 gap-5">
+      <section className="mt-8 md:mt-12 grid grid-cols-2 xl:grid-cols-4 gap-3 md:gap-5">
         {stats.map(({ icon: Icon, value, label, text, color }) => (
-          <div key={label} className={`${box} flex gap-4 p-7`}>
-            <Icon size={28} className={color} />
+          <div
+            key={label}
+            className={`${box} flex flex-col sm:flex-row gap-3 md:gap-4 p-4 md:p-7`}
+          >
+            <Icon size={28} className={`${color} shrink-0`} />
             <div>
-              <h3 className="font-syne text-2xl font-bold">{value}</h3>
+              <h3 className="font-syne text-xl md:text-2xl font-bold">
+                {value}
+              </h3>
               <p className="text-gray-400">{label}</p>
               <p className="text-sm text-gray-600">{text}</p>
             </div>
@@ -158,18 +163,20 @@ const Home = () => {
         ))}
       </section>
 
-      <div className="mt-12 flex justify-between">
-        <h2 className="font-syne text-2xl font-bold">Shop by Category</h2>
-        <Link to="/shop" className="text-red-500">
+      <div className="mt-8 md:mt-12 flex items-center justify-between gap-3">
+        <h2 className="font-syne text-xl md:text-2xl font-bold">
+          Shop by Category
+        </h2>
+        <Link to="/shop" className="shrink-0 text-red-500">
           View All →
         </Link>
       </div>
-      <section className="mt-6 grid grid-cols-4 gap-4">
+      <section className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
         {categories.map((c) => (
           <Link
             key={c}
             to="/shop"
-            className="rounded-2xl bg-white p-6 text-center text-gray-800"
+            className="rounded-2xl bg-white p-4 md:p-6 text-center text-gray-800"
           >
             <p className="text-4xl">{c === "electronics" ? "💻" : "📦"}</p>
             <p className="mt-3 font-semibold capitalize">{c}</p>
@@ -180,15 +187,18 @@ const Home = () => {
         ))}
       </section>
 
-      <section className="mt-12 grid grid-cols-2 gap-7">
+      <section className="mt-8 md:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-7">
         <ProductList title="Top Rated" icon={Star} items={topRated} />
         <ProductList title="New Arrivals" icon={Zap} items={newArrivals} />
       </section>
 
-      <section className="mt-12 grid grid-cols-3 gap-5">
+      <section className="mt-8 md:mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
         {features.map(({ icon: Icon, title, text }) => (
-          <div key={title} className={`${box} flex items-center gap-4 p-6`}>
-            <Icon className="text-red-500" />
+          <div
+            key={title}
+            className={`${box} flex items-center gap-4 p-5 md:p-6`}
+          >
+            <Icon className="shrink-0 text-red-500" />
             <div>
               <h3 className="font-semibold">{title}</h3>
               <p className="text-sm text-gray-600">{text}</p>

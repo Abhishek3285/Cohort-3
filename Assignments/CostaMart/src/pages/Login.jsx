@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router";
 import { MyStore } from "../context/MyContext";
 const Login = () => {
- const navigate =  useNavigate();
+  const navigate = useNavigate();
   const { showPassword, setShowPassword } = useContext(MyStore);
   const {
     register,
@@ -28,19 +28,21 @@ const Login = () => {
       return;
     }
 
-    localStorage.setItem("currentUser", JSON.stringify({
-      name:foundUser.name,
-      email: foundUser.email,
-      createdAt: foundUser.createdAt,
-    }))
-navigate('/home')
-
+    localStorage.setItem(
+      "currentUser",
+      JSON.stringify({
+        name: foundUser.name,
+        email: foundUser.email,
+        createdAt: foundUser.createdAt,
+      }),
+    );
+    navigate("/home");
   };
   return (
     <div>
       <div className="min-h-screen flex">
-        <div className=" w-[50%]">
-          <div className="relative h-screen  flex flex-col overflow-hidden bg-[#111111] border-r border-white/80 p-16 gap-4">
+        <div className="hidden lg:block w-[50%]">
+          <div className="relative h-screen  flex flex-col overflow-hidden bg-[#111111] border-r border-white/80 p-10 xl:p-16 gap-4">
             {/* glow */}
             <div className="absolute -left-40 top-1/4 h-96 w-96 rounded-full bg-red-500/10 blur-3xl" />
 
@@ -60,18 +62,18 @@ navigate('/home')
                 Welcome back
               </p>
 
-              <h1 className="mt-3 font-syne text-5xl font-bold leading-tight text-white">
+              <h1 className="mt-3 font-syne text-4xl xl:text-5xl font-bold leading-tight text-white">
                 Shop the future.
                 <br />
                 <span className="text-red-500">Today.</span>
               </h1>
 
-              <p className="mt-5 max-w-lg text-md w-[60%] leading-8 text-[#686868]">
+              <p className="mt-5 max-w-lg text-md w-full xl:w-[60%] leading-8 text-[#686868]">
                 Thousands of products, lightning-fast delivery, and prices that
                 make your wallet happy.
               </p>
 
-              <div className="mt-16 grid grid-cols-3 gap-5">
+              <div className="mt-16 grid grid-cols-3 gap-3 xl:gap-5">
                 <div className="rounded-2xl border border-white/80 py-6 text-center">
                   <h3 className="font-syne text-2xl font-bold text-red-500">
                     20K+
@@ -94,8 +96,8 @@ navigate('/home')
             </div>
           </div>
         </div>
-        <div className="flex items-center justify-center bg-black w-[50%] ">
-          <div className="border border-white/20 rounded-2xl p-10 bg-[#151515] flex flex-col gap-5 w-[60%]">
+        <div className="flex items-center justify-center bg-black w-full lg:w-[50%] p-4 lg:p-0">
+          <div className="border border-white/20 rounded-2xl p-6 sm:p-10 bg-[#151515] flex flex-col gap-5 w-full max-w-md lg:max-w-none lg:w-[70%] xl:w-[60%]">
             <div>
               <h1 className="text-white text-2xl font-semibold font-syne">
                 Sign in
@@ -137,7 +139,7 @@ navigate('/home')
                     {...register("password", {
                       required: "Enter your password",
                     })}
-                    className=" rounded-xl bg-[#2d2d2d] text-white w-full pl-12 p-3"
+                    className=" rounded-xl bg-[#2d2d2d] text-white w-full pl-12 pr-12 p-3"
                     type={showPassword ? "text" : "password"}
                     placeholder="Password"
                   />
@@ -166,7 +168,7 @@ navigate('/home')
                     Sign in
                     <ArrowRight
                       size={20}
-                      className="absolute top-1/2  right-33 -translate-y-1/2 text-white-500"
+                      className="absolute top-1/2 right-[calc(50%-3.5rem)] -translate-y-1/2 text-white-500"
                     />
                   </button>
                 </div>

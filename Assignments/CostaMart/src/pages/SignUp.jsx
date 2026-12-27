@@ -18,7 +18,7 @@ const SignUp = () => {
   const formData = (data) => {
     console.log(data);
 
-    const users = localStorage.getItem("users") || [];
+   const users = JSON.parse(localStorage.getItem("users")) || [];
 
     const alreadyExists = users.some((user) => user.email === data.email);
 
@@ -31,7 +31,6 @@ const SignUp = () => {
       email: data.email,
       password: data.password,
       createdAt: new Date().toISOString(),
-      
     });
     new Date(users.createdAt).toLocaleString("en-IN");
     localStorage.setItem("users", JSON.stringify(users));
@@ -41,7 +40,7 @@ const SignUp = () => {
 
   return (
     <div className="w-full">
-      <div className="flex flex-col gap-4 items-center justify-center bg-black h-screen w-full ">
+      <div className="flex flex-col gap-4 items-center justify-center bg-black min-h-screen w-full px-4 py-6">
         {/* {logo} */}
         <div className="relative flex items-center gap-4">
           <div className="h-10 w-10 rounded-2xl bg-red-500 flex items-center justify-center">
@@ -52,7 +51,7 @@ const SignUp = () => {
           </h2>
         </div>
         {/* {form} */}
-        <div className="border border-white/20 rounded-2xl p-10 bg-[#151515] flex flex-col gap-8 min-w-[33%]">
+        <div className="border border-white/20 rounded-2xl p-6 sm:p-10 bg-[#151515] flex flex-col gap-6 sm:gap-8 w-full max-w-md lg:max-w-none lg:w-auto lg:min-w-[33%]">
           <div>
             <h1 className="text-white text-2xl font-semibold font-syne">
               Create account
@@ -92,7 +91,7 @@ const SignUp = () => {
                   {...register("email", {
                     required: "Email is required",
                     pattern: {
-                      value: `^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[a-zA-Z]{2,}$`,
+                      value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[a-zA-Z]{2,}$/,
                       message: "Enter valid email",
                     },
                   })}
@@ -120,7 +119,7 @@ const SignUp = () => {
                       message: "Minimum 6 characters",
                     },
                   })}
-                  className=" rounded-xl bg-[#2d2d2d] text-white w-full pl-12 h-10 text-[0.8rem]"
+                  className=" rounded-xl bg-[#2d2d2d] text-white w-full pl-12 pr-12 h-10 text-[0.8rem]"
                   type={showPassword ? "text" : "password"}
                   placeholder="Password (min 6 chars)"
                 />
@@ -169,7 +168,7 @@ const SignUp = () => {
                   Create Account
                   <ArrowRight
                     size={20}
-                    className="absolute top-1/2  right-24 -translate-y-1/2 text-white-500"
+                    className="absolute top-1/2 right-[calc(50%-6rem)] -translate-y-1/2 text-white-500"
                   />
                 </button>
               </div>
