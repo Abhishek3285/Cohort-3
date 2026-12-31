@@ -1,14 +1,11 @@
-import React from 'react'
-import { Navigate, Outlet } from 'react-router'
+import { Navigate, Outlet } from "react-router";
 
 const PublicRoute = () => {
-  const currentUser = localStorage.getItem("currentUser")
+  const currentUser = localStorage.getItem("currentUser");
   if (currentUser) {
-    return <Navigate to={'/home'} replace/>
+    return <Navigate to={"/main"} replace />;
   }
-  return (
-    <Outlet/>
-  )
-}
+  return <Outlet />;
+};
 
-export default PublicRoute
+export default PublicRoute;

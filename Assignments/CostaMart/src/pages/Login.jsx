@@ -36,7 +36,7 @@ const Login = () => {
         createdAt: foundUser.createdAt,
       }),
     );
-    navigate("/home");
+    navigate("/main");
   };
   return (
     <div>

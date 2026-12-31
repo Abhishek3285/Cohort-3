@@ -18,7 +18,7 @@ const SignUp = () => {
   const formData = (data) => {
     console.log(data);
 
-   const users = JSON.parse(localStorage.getItem("users")) || [];
+    const users = JSON.parse(localStorage.getItem("users")) || [];
 
     const alreadyExists = users.some((user) => user.email === data.email);
 
@@ -35,7 +35,7 @@ const SignUp = () => {
     new Date(users.createdAt).toLocaleString("en-IN");
     localStorage.setItem("users", JSON.stringify(users));
     reset();
-    navigate("/login");
+    navigate("/");
   };
 
   return (
@@ -178,7 +178,7 @@ const SignUp = () => {
             <p className="text-[#686868] text-sm">
               Already have an account?
               <span className="text-red-500 font-semibold  hover:text-red-400">
-                <Link to={"/login"}> Sign in</Link>
+                <Link to={"/"}> Sign in</Link>
               </span>
             </p>
           </div>

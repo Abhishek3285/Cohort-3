@@ -19,7 +19,7 @@ const NotFound = () => {
       </p>
 
       <Link
-        to="/home"
+        to="/"
         className="mt-8 inline-flex items-center gap-2 rounded-2xl bg-red-500 px-7 py-4 font-semibold hover:bg-red-400"
       >
         <ArrowLeft size={18} /> Back to Home

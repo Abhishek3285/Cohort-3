@@ -4,9 +4,9 @@ import { NavLink, useNavigate } from "react-router";
 import { MyStore } from "../context/MyContext";
 
 const links = [
-  { to: "/home", label: "Home" },
-  { to: "/shop", label: "Shop" },
-  { to: "/about", label: "About" },
+  { to: "/main", label: "Home" },
+  { to: "/main/shop", label: "Shop" },
+  { to: "/main/about", label: "About" },
 ];
 
 const linkClass = ({ isActive }) =>
@@ -20,7 +20,7 @@ const Navbar = () => {
 
   const handleLogout = () => {
     localStorage.removeItem("currentUser");
-    navigate("/login", { replace: true });
+    navigate("/", { replace: true });
   };
 
   return (
@@ -38,7 +38,7 @@ const Navbar = () => {
       {/* desktop links */}
       <div className="hidden md:flex text-sm gap-8">
         {links.map((link) => (
-          <NavLink key={link.to} to={link.to} className={linkClass}>
+          <NavLink key={link.to} to={link.to} end className={linkClass}>
             {link.label}
           </NavLink>
         ))}
@@ -87,6 +87,7 @@ const Navbar = () => {
             <NavLink
               key={link.to}
               to={link.to}
+              end
               className={linkClass}
               onClick={() => setIsMenuOpen(false)}
             >

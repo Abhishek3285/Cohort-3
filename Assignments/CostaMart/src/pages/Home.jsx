@@ -118,13 +118,13 @@ const Home = () => {
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
             <Link
-              to="/shop"
+              to="shop"
               className="flex items-center justify-center gap-2 rounded-2xl bg-red-500 px-7 py-4 font-semibold"
             >
               Shop Now <ArrowRight size={18} />
             </Link>
             <Link
-              to="/shop"
+              to="shop"
               className="rounded-2xl border border-white/10 px-7 py-4 text-center text-gray-300"
             >
               View All Products
@@ -167,7 +167,7 @@ const Home = () => {
         <h2 className="font-syne text-xl md:text-2xl font-bold">
           Shop by Category
         </h2>
-        <Link to="/shop" className="shrink-0 text-red-500">
+        <Link to="shop" className="shrink-0 text-red-500">
           View All →
         </Link>
       </div>
@@ -175,7 +175,7 @@ const Home = () => {
         {categories.map((c) => (
           <Link
             key={c}
-            to="/shop"
+            to="shop"
             className="rounded-2xl bg-white p-4 md:p-6 text-center text-gray-800"
           >
             <p className="text-4xl">{c === "electronics" ? "💻" : "📦"}</p>
