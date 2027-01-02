@@ -3,6 +3,7 @@ import { useContext } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router";
 import { MyStore } from "../context/MyContext";
+
 const Login = () => {
   const navigate = useNavigate();
   const { showPassword, setShowPassword } = useContext(MyStore);
@@ -52,7 +53,7 @@ const Login = () => {
                 <Zap size={20} className="text-black fill-black" />
               </div>
               <h2 className="font-syne text-2xl font-bold text-white">
-                Sky<span className="text-red-500">Mart</span>
+                Costa<span className="text-red-500">Mart</span>
               </h2>
             </div>
 
@@ -163,14 +164,19 @@ const Login = () => {
                     {errors.password.message}
                   </p>
                 )}
-                <div className="relative flex items-center justify-center gap-20">
-                  <button className="bg-red-500 text-white rounded-xl p-3 font-syne sonf-lg font-semibold  w-full  cursor-pointer hover:bg-red-400">
-                    Sign in
-                    <ArrowRight
-                      size={20}
-                      className="absolute top-1/2 right-[calc(50%-3.5rem)] -translate-y-1/2 text-white-500"
-                    />
-                  </button>
+                <div className="relative flex items-center justify-between gap-20">
+                  <div className="flex flex-col gap-5 justify-center items-center w-full">
+                    <button className="bg-red-500 text-white rounded-xl p-3 font-syne sonf-lg font-semibold cursor-pointer hover:bg-red-400 w-full">
+                      Sign in
+                      <ArrowRight
+                        size={20}
+                        className="absolute top-6 right-[calc(50%-3.5rem)] -translate-y-1/2 text-white-500"
+                      />
+                    </button>
+                    <button className="bg-red-500 text-white rounded-xl p-3 font-syne sonf-lg font-semibold cursor-pointer hover:bg-red-400 w-full">
+                      Continue with Google
+                    </button>
+                  </div>
                 </div>
               </form>
             </div>

@@ -9,13 +9,12 @@ export const ContextProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [cart, setCart] = useState(
-    () => JSON.parse(localStorage.getItem("cart")) || []
+    () => JSON.parse(localStorage.getItem("cart")) || [],
   );
 
   useEffect(() => {
-    localStorage.setItem("cart", JSON.stringify(cart))
+    localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
-
 
   const addToCart = (product) => {
     if (cart.some((item) => item.id === product.id)) return;
